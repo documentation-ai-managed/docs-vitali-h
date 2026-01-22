@@ -1,0 +1,114 @@
+---
+title: Best Practices for Documentation Management
+description: Learn advanced strategies to structure and maintain high-quality project documentation.
+---
+
+## Overview
+
+Follow these best practices to create scalable, maintainable documentation for your Vitali H projects. Proper structure ensures your team accesses information quickly, while integration with tools like Git keeps everything versioned and collaborative.
+
+<Columns cols={3}>
+  <Card title="Hierarchy" icon="layout" href="#structuring-documentation-hierarchies">
+    Organize docs logically for easy navigation.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#integrating-with-version-control">
+    Sync docs with your codebase changes.
+  </Card>
+  <Card title="Consistency" icon="rulers" href="#maintaining-consistency">
+    Standardize formats across projects.
+  </Card>
+</Columns>
+
+## Structuring Documentation Hierarchies
+
+Build a clear hierarchy starting with high-level overviews and drilling down to specifics. Use categories like "Getting Started", "API Reference", and "Troubleshooting".
+
+<Steps>
+  <Step title="Define Core Sections" icon="book-open">
+    Identify primary topics: introduction, guides, references, and FAQs.
+  </Step>
+  <Step title="Create Nested Navigation" icon="chevron-down">
+    Nest subpages under main sections, limiting depth to three levels.
+  </Step>
+  <Step title="Add Visual Aids" icon="image">
+    Include diagrams for complex flows.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Introduction] --> B[Quickstart]
+    A --> C[Guides]
+    C --> D[Authentication]
+    C --> E[Configuration]
+    A --> F[Reference]
+    F --> G[API Endpoints]
+    A --> H[FAQ]
+```
+
+## Integrating with Version Control Systems
+
+Treat documentation as code. Store MDX files in your Git repository alongside source code to track changes and enable pull requests.
+
+<CodeGroup tabs="Git,GitHub Actions">
+  ```bash
+  # Initialize repo with docs folder
+  mkdir docs
+  git add docs/
+  git commit -m "Add initial documentation structure"
+  git push origin main
+  ```
+  ```yaml
+  # .github/workflows/docs.yml
+  name: Deploy Docs
+  on: [push]
+  jobs:
+    deploy:
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+        - name: Build and deploy
+          run: npm run build && npm run deploy
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Use branch protection rules to require reviews on documentation changes, just like code.
+</Callout>
+
+## Maintaining Consistency Across Projects
+
+Standardize your documentation style to reduce onboarding time. Define templates for common sections.
+
+<Tabs>
+  <Tab title="Open Source" icon="github">
+    Use a `README.md` template with badges, installation steps, and contribution guidelines.
+  </Tab>
+  <Tab title="Internal Tools" icon="shield">
+    Include security notes, deployment instructions, and on-call procedures.
+  </Tab>
+  <Tab title="APIs" icon="api">
+    Follow OpenAPI specs with request/response examples.
+  </Tab>
+</Tabs>
+
+## Scaling Documentation for Teams
+
+As your team grows, automate and collaborate effectively.
+
+<ExpandableGroup>
+  <Expandable title="Automation Tools" default-open="true">
+    Integrate Vitali H with CI/CD pipelines to auto-generate docs from code comments.
+  </Expandable>
+  <Expandable title="Collaboration Workflows">
+    Assign doc owners per feature and use labels like `docs-needed`.
+  </Expandable>
+</ExpandableGroup>
+
+| Practice | Benefit | Tool Example |
+|----------|---------|--------------|
+| Linting | Enforces style | `markdownlint` |
+| Search | Quick access | Algolia DocSearch |
+| Analytics | Usage insights | Google Analytics |
+
+Review these practices regularly to adapt to your project's evolution. Start by auditing your current docs folder and applying one change per sprint.

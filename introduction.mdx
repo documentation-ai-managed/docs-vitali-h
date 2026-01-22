@@ -1,0 +1,111 @@
+---
+title: Welcome to Vitali H
+description: An overview of Vitali H, a documentation platform for organizing and managing your project documentation efficiently.
+---
+
+## Overview
+
+Vitali H provides a centralized space to organize, manage, and publish your project documentation. You create structured docs sites with MDX support, version history, and powerful search. Streamline collaboration for teams while maintaining full control over content and branding.
+
+## Key Features
+
+Vitali H delivers essential tools for efficient documentation workflows.
+
+<Columns cols={3}>
+  <Card title="MDX-Powered Editing" icon="edit-3" href="#mdx-editing">
+    Write rich documentation using MDX components. Embed interactive elements like tabs and code groups directly in your pages.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes with Git integration. Roll back to previous versions effortlessly.
+  </Card>
+  <Card title="Advanced Search" icon="search" href="#search">
+    Full-text search across all docs. Find answers quickly with highlighted results.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Customize your docs with the brand color `{`#3B82F6`}` for primary elements like buttons and headers.
+</Callout>
+
+## Quick Start
+
+Get your documentation site live in minutes.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at https://vitalih.com and verify your email.
+  </Step>
+  <Step title="Set Up Project" icon="folder-plus">
+    Create a new project and connect your GitHub repo.
+  </Step>
+  <Step title="Configure Branding" icon="palette">
+    Update your theme with the brand color `{`#3B82F6`}`.
+
+````css
+:root {
+  --brand-primary: #3B82F6;
+}
+````
+  </Step>
+  <Step title="Publish Docs" icon="globe">
+    Push changes to deploy. Your site goes live at `https://{your-project}.vitalih.com`.
+  </Step>
+</Steps>
+
+## Brand Guidelines
+
+Follow these guidelines to maintain consistency.
+
+<Expandable title="Primary Brand Color" default-open="true">
+  Use `{`#3B82F6`}` for primary actions, links, and accents. Pair with neutral grays for text.
+
+  | Element       | Color      | Usage                  |
+  |---------------|------------|------------------------|
+  | Primary Button| `{`#3B82F6`}` | Calls to action       |
+  | Links         | `{`#3B82F6`}` | Navigation            |
+  | Headers       | `{`#1E293B`}` | Section titles        |
+</Expandable>
+
+<Expandable title="Typography">
+  Use system fonts: `-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`.
+</Expandable>
+
+## Multi-Language Support Example
+
+Switch between languages seamlessly.
+
+<CodeGroup tabs="JavaScript,Python">
+````javascript
+// Fetch docs in English
+const docs = await fetch('https://api.example.com/docs/en');
+````
+
+````python
+# Fetch docs in Spanish
+import requests
+docs = requests.get('https://api.example.com/docs/es')
+````
+</CodeGroup>
+
+## Next Steps
+
+Explore more resources.
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="zap" href="/quickstart">
+    Set up your first project step-by-step.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your docs with API keys.
+  </Card>
+  <Card title="Changelog" icon="git-commit" href="/changelog">
+    Stay updated with latest releases.
+  </Card>
+  <Card title="Help Center" icon="help-circle" href="/help-center">
+    FAQs and troubleshooting.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Ready to start? Head to the [Quickstart Guide](/quickstart) for hands-on setup.
+</Callout>

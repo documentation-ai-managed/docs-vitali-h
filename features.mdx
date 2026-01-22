@@ -1,0 +1,113 @@
+---
+title: Core Features of Vitali H
+description: Discover the essential tools and capabilities for managing project documentation effectively.
+---
+
+## Overview
+
+Vitali H provides a comprehensive suite of tools to streamline your project documentation. You organize content into intuitive folder structures, collaborate seamlessly with teams, search efficiently across versions, and customize spaces to fit your workflow. These features ensure you maintain clear, up-to-date documentation without complexity.
+
+## Key Features
+
+<Columns cols={2}>
+  <Card title="Document Organization" icon="folder" href="#document-organization">
+    Structure your docs with nested folders and tags for easy navigation.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share, review, and co-edit documents in real-time.
+  </Card>
+  <Card title="Search & Version Control" icon="search" href="#search-version">
+    Find content instantly and track changes over time.
+  </Card>
+  <Card title="Customization" icon="settings" href="#customization">
+    Tailor spaces and templates to your team's needs.
+  </Card>
+</Columns>
+
+## Document Organization and Folders
+
+You create hierarchical folder structures to keep documentation logical and accessible. Start by setting up a root folder for your project, then nest subfolders for guides, APIs, and changelogs.
+
+<Steps>
+  <Step title="Create a Folder" icon="folder-plus">
+    Navigate to your space dashboard and select `New Folder`. Name it descriptively, like `API Reference`.
+  </Step>
+  <Step title="Add Documents" icon="file-plus">
+    Drag and drop MDX files or use the upload button. Assign tags for cross-folder searches.
+  </Step>
+  <Step title="Reorder Structure" icon="move">
+    Use drag-and-drop to rearrange. Folders support unlimited nesting.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use tags alongside folders for hybrid organization. For example, tag API docs with `v1.0` for quick filtering.
+</Callout>
+
+## Collaboration and Sharing Options
+
+Invite team members and control access levels. Vitali H supports role-based permissions and real-time editing.
+
+<Tabs>
+  <Tab title="Invite Users" icon="user-plus">
+    Go to space settings and add emails. Assign roles: Viewer, Editor, or Admin.
+  </Tab>
+  <Tab title="Share Links" icon="share-2">
+    Generate public or password-protected links. Set expiration dates for temporary access.
+  </Tab>
+  <Tab title="Review Workflow" icon="eye">
+    Enable comments and @mentions. Track changes with inline suggestions.
+  </Tab>
+</Tabs>
+
+## Search and Version Control
+
+Search across all documents with full-text indexing. Version control lets you revert changes and view history.
+
+<CodeGroup tabs="API,CLI">
+  ```javascript
+  // Search API example
+  const response = await fetch('https://api.example.com/v1/search', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+    body: JSON.stringify({ query: 'authentication', spaceId: 'your-space-id' })
+  });
+  const results = await response.json();
+  ```
+  ```bash
+  # CLI search command
+  vitali search "authentication" --space your-space-id --api-key YOUR_API_KEY
+  ```
+</CodeGroup>
+
+Each document maintains a full git-like history. You compare versions and restore previous states easily.
+
+## Customization of Spaces and Templates
+
+Tailor your documentation space with custom themes, layouts, and reusable templates.
+
+<ExpandableGroup>
+  <Expandable title="Space Settings" default-open="true">
+    Access via sidebar. Customize sidebar navigation, add branding (e.g., logo and `{brandColor: '#3B82F6'}`), and set default permissions.
+  </Expandable>
+  <Expandable title="Template Creation">
+    Build MDX templates for consistent docs. Include frontmatter like:
+    
+    ````yaml
+    ---
+    title: New Guide
+    description: Add your content here
+    ---
+    ````
+    
+    Save and apply to new pages.
+  </Expandable>
+</ExpandableGroup>
+
+| Feature | Description | Customization Level |
+|---------|-------------|---------------------|
+| Themes | Light/dark modes | High (CSS variables) |
+| Templates | Reusable page starters | Full MDX support |
+| Navigation | Custom menus | Drag-and-drop |
+
+These core features empower you to build scalable documentation. Explore [Quickstart](/quickstart) for hands-on setup.

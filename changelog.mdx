@@ -1,0 +1,136 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Vitali H.
+---
+
+## Recent Updates
+
+<Callout kind="info">
+  Check this changelog regularly to stay informed about new features, bug fixes, and improvements. You receive notifications for major releases via your dashboard at `https://dashboard.example.com/notifications`.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+## New Features
+
+- Added real-time collaboration for documentation editing, allowing multiple users to work simultaneously.
+- Introduced webhook support for custom integrations with `https://your-webhook-url.com/webhook`.
+
+## Improvements
+
+- Enhanced search performance by `>50%` for large documentation spaces.
+- Updated UI components with the brand color `#3B82F6` for better visibility.
+
+## Bug Fixes
+
+- Fixed authentication issues when using long-lived tokens.
+- Resolved export failures for pages with embedded images.
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+## New Features
+
+- Integrated API endpoints for programmatic documentation management at `https://api.example.com/v1/docs`.
+- Added version history rollback for pages.
+
+## Bug Fixes
+
+- Corrected rendering glitches in Mermaid diagrams.
+- Patched security vulnerability in public page sharing (CVE-2024-XXXX).
+
+## Improvements
+
+- Optimized mobile responsiveness for editing interfaces.
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+## Initial Release
+
+- Core documentation organization with folders and tags.
+- Full-text search across all projects.
+- Authentication via API keys and OAuth.
+
+## Breaking Changes
+
+- Updated API namespace from `/v0` to `/v1`. Update your integrations accordingly.
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade Vitali H to the latest version.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+    Export your documentation space:
+
+````bash
+curl -H "Authorization: Bearer YOUR_API_KEY" \
+  https://api.example.com/v1/export?spaceId=YOUR_SPACE_ID \
+  -o backup.json
+````
+  </Step>
+  <Step title="Update Package" icon="download">
+    <Tabs>
+      <Tab title="npm" icon="package">
+````bash
+npm install vitali-h@latest
+````
+      </Tab>
+      <Tab title="yarn" icon="package">
+````bash
+yarn add vitali-h@latest
+````
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Restart Service" icon="refresh-cw">
+    Restart your Vitali H instance:
+
+````bash
+systemctl restart vitali-h
+# or
+docker-compose restart
+````
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Check the status endpoint:
+
+````bash
+curl https://api.example.com/v1/status
+````
+  </Step>
+</Steps>
+
+<CodeGroup tabs="CLI,Docker">
+  ```bash
+  vitali-h upgrade --space YOUR_SPACE_ID
+  ```
+
+  ```bash
+  docker pull vitalih/vitali-h:latest && docker-compose up -d
+  ```
+</CodeGroup>
+
+## Upcoming Changes
+
+<Columns cols={2}>
+  <Card title="v1.3.0 Preview" icon="zap" href="#upcoming">
+    AI-powered content suggestions and auto-tagging.
+  </Card>
+  <Card title="Enhanced Integrations" icon="plug" href="#upcoming">
+    Native Slack and GitHub sync.
+  </Card>
+</Columns>
+
+<Expandable title="Detailed Roadmap" default-open="false">
+  Explore the full roadmap:
+
+  | Feature | Target Release | Status |
+  |---------|----------------|--------|
+  | AI Assistant | v1.3.0 | In Development |
+  | Multi-language Support | v1.4.0 | Planned |
+  | Enterprise SSO | v1.5.0 | Planned |
+</Expandable>
+
+<Callout kind="tip">
+  Subscribe to updates at `https://dashboard.example.com/subscribe` or follow us on GitHub for previews.
+</Callout>
